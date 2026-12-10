@@ -1,0 +1,5 @@
+target/
+nbproject/private/
+nbactions.xml
+.DS_Store
+src/main/resources/db.properties

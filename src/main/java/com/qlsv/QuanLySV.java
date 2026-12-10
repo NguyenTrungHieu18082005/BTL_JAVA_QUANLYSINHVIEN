@@ -1,0 +1,20 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ */
+
+package com.qlsv;
+
+import com.qlsv.ui.RegisterJFrame;
+//import com.qlsv.ui.admin.MainJFrame;
+
+/**
+ *
+ * @author nguyentrunghieu
+ */
+public class QuanLySV {
+
+    public static void main(String[] args) {
+        System.out.println("Chạy chương trình thành công");
+        new RegisterJFrame().setVisible(true);
+    }
+}
