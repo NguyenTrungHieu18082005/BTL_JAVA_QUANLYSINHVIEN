@@ -27,8 +27,8 @@ public class MainJFrame extends javax.swing.JFrame {
         setSize(1000, 650);        
         setLocationRelativeTo(null); 
         // Hiện tên giảng viên đang đăng nhập
-        lblXinChao.setText("Xin chào " + AuthService.taiKhoanHienTai.getHoTen()
-                + " (" + AuthService.taiKhoanHienTai.getMaGv() + ")");
+//        lblXinChao.setText("Xin chào " + AuthService.taiKhoanHienTai.getHoTen()
+//                + " (" + AuthService.taiKhoanHienTai.getMaGv() + ")");
     }
     
     // Thay nội dung vùng giữa bằng 1 JPanel
@@ -146,8 +146,8 @@ public class MainJFrame extends javax.swing.JFrame {
 
     private void mnuLopMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuLopMouseClicked
         // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
-        // hienThi(new LopPanel());
+//        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
+         hienThi(new LopPanel());
     }//GEN-LAST:event_mnuLopMouseClicked
 
     private void mnuDiemMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuDiemMouseClicked
