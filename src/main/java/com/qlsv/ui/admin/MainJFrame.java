@@ -51,6 +51,9 @@ public class MainJFrame extends javax.swing.JFrame {
         jMenu3 = new javax.swing.JMenu();
         jMenuItem2 = new javax.swing.JMenuItem();
         jMenu1 = new javax.swing.JMenu();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu2 = new javax.swing.JMenu();
+        jMenu4 = new javax.swing.JMenu();
         lblXinChao = new javax.swing.JLabel();
         mnuBar = new javax.swing.JMenuBar();
         mnuTaiKhoan = new javax.swing.JMenu();
@@ -60,12 +63,19 @@ public class MainJFrame extends javax.swing.JFrame {
         mnuKhoa = new javax.swing.JMenu();
         mnuLop = new javax.swing.JMenu();
         mnuDiem = new javax.swing.JMenu();
+        mnuHocPhan = new javax.swing.JMenu();
 
         jMenu3.setText("jMenu3");
 
         jMenuItem2.setText("jMenuItem2");
 
         jMenu1.setText("jMenu1");
+
+        jMenu2.setText("File");
+        jMenuBar1.add(jMenu2);
+
+        jMenu4.setText("Edit");
+        jMenuBar1.add(jMenu4);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Quản lý sinh viên");
@@ -127,6 +137,14 @@ public class MainJFrame extends javax.swing.JFrame {
         });
         mnuBar.add(mnuDiem);
 
+        mnuHocPhan.setText("Học Phần");
+        mnuHocPhan.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                mnuHocPhanMouseClicked(evt);
+            }
+        });
+        mnuBar.add(mnuHocPhan);
+
         setJMenuBar(mnuBar);
 
         pack();
@@ -175,6 +193,11 @@ public class MainJFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_itmDangXuatActionPerformed
 
+    private void mnuHocPhanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuHocPhanMouseClicked
+        // TODO add your handling code here:
+        hienThi(new HocPhanPanel());
+    }//GEN-LAST:event_mnuHocPhanMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -214,11 +237,15 @@ public class MainJFrame extends javax.swing.JFrame {
     private javax.swing.JMenuItem itmDangXuat;
     private javax.swing.JMenuItem itmThongTin;
     private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenu jMenu4;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JLabel lblXinChao;
     private javax.swing.JMenuBar mnuBar;
     private javax.swing.JMenu mnuDiem;
+    private javax.swing.JMenu mnuHocPhan;
     private javax.swing.JMenu mnuKhoa;
     private javax.swing.JMenu mnuLop;
     private javax.swing.JMenu mnuSinhVien;
