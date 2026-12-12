@@ -64,6 +64,7 @@ public class MainJFrame extends javax.swing.JFrame {
         mnuLop = new javax.swing.JMenu();
         mnuDiem = new javax.swing.JMenu();
         mnuHocPhan = new javax.swing.JMenu();
+        mnuLopHocPhan = new javax.swing.JMenu();
 
         jMenu3.setText("jMenu3");
 
@@ -145,6 +146,14 @@ public class MainJFrame extends javax.swing.JFrame {
         });
         mnuBar.add(mnuHocPhan);
 
+        mnuLopHocPhan.setText("Lớp Học Phần");
+        mnuLopHocPhan.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                mnuLopHocPhanMouseClicked(evt);
+            }
+        });
+        mnuBar.add(mnuLopHocPhan);
+
         setJMenuBar(mnuBar);
 
         pack();
@@ -198,6 +207,11 @@ public class MainJFrame extends javax.swing.JFrame {
         hienThi(new HocPhanPanel());
     }//GEN-LAST:event_mnuHocPhanMouseClicked
 
+    private void mnuLopHocPhanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuLopHocPhanMouseClicked
+        // TODO add your handling code here:
+        hienThi(new LopHocPhanPanel());
+    }//GEN-LAST:event_mnuLopHocPhanMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -248,6 +262,7 @@ public class MainJFrame extends javax.swing.JFrame {
     private javax.swing.JMenu mnuHocPhan;
     private javax.swing.JMenu mnuKhoa;
     private javax.swing.JMenu mnuLop;
+    private javax.swing.JMenu mnuLopHocPhan;
     private javax.swing.JMenu mnuSinhVien;
     private javax.swing.JMenu mnuTaiKhoan;
     // End of variables declaration//GEN-END:variables
