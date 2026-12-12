@@ -36,6 +36,27 @@ public class LopDAO {
         conn.close();
         return ds;
     }
+    
+    
+    // Lấy các lớp thuộc 1 khoa (dùng cho combobox lớp ở màn Sinh viên)
+    public ArrayList<Lop> layTheoKhoa(String maKhoa) throws Exception {
+        ArrayList<Lop> ds = new ArrayList<>();
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "SELECT ma_lop, ten_lop, ma_khoa, si_so FROM lop WHERE ma_khoa = ? ORDER BY ma_lop";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, maKhoa);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            Lop l = new Lop();
+            l.setMaLop(rs.getString("ma_lop"));
+            l.setTenLop(rs.getString("ten_lop"));
+            l.setMaKhoa(rs.getString("ma_khoa"));
+            l.setSiSo(rs.getInt("si_so"));
+            ds.add(l);
+        }
+        conn.close();
+        return ds;
+    }
 
     // Kiểm tra mã lớp đã có chưa
     public boolean daTonTai(String maLop) throws Exception {

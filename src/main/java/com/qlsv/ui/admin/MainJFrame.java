@@ -161,19 +161,16 @@ public class MainJFrame extends javax.swing.JFrame {
 
     private void mnuSinhVienMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuSinhVienMouseClicked
         // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
-        // hienThi(new SinhVienPanel());
+         hienThi(new SinhVienPanel());
     }//GEN-LAST:event_mnuSinhVienMouseClicked
 
     private void mnuKhoaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuKhoaMouseClicked
         // TODO add your handling code here:
-//        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
          hienThi(new KhoaPanel());
     }//GEN-LAST:event_mnuKhoaMouseClicked
 
     private void mnuLopMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuLopMouseClicked
         // TODO add your handling code here:
-//        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
          hienThi(new LopPanel());
     }//GEN-LAST:event_mnuLopMouseClicked
 
