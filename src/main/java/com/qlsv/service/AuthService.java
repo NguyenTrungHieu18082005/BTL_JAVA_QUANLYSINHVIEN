@@ -6,7 +6,8 @@ package com.qlsv.service;
 
 import com.qlsv.dao.TaiKhoanAdminDAO;
 import com.qlsv.model.TaiKhoan;
-
+import com.qlsv.dao.SinhVienDAO;
+import com.qlsv.model.SinhVien;
 /**
  *
  * @author nguyentrunghieu
@@ -75,5 +76,52 @@ public class AuthService {
         }
         taiKhoanHienTai = tk;
         return tk;
+    }
+    
+    
+    // ===== PHẦN SINH VIÊN =====
+    // Lưu sinh viên đang đăng nhập để các màn hình sinh viên dùng
+    public static SinhVien sinhVienHienTai;
+
+    SinhVienDAO svDao = new SinhVienDAO();
+
+    // Kiểm tra dữ liệu nhập rồi đăng nhập sinh viên (mã SV + email + mật khẩu)
+    public SinhVien dangNhapSinhVien(String maSv, String email, String matKhau) throws Exception {
+        maSv = maSv.toUpperCase(); // mã SV luôn viết hoa: A45001
+        if (maSv.equals("")) {
+            throw new Exception("Vui lòng nhập mã sinh viên");
+        }
+        if (email.equals("")) {
+            throw new Exception("Vui lòng nhập email");
+        }
+        // Email dạng: ten@tenmien.com
+        if (!email.matches("[A-Za-z0-9._]+@[A-Za-z0-9.]+\\.[A-Za-z]+")) {
+            throw new Exception("Email không đúng định dạng");
+        }
+        if (matKhau.equals("")) {
+            throw new Exception("Vui lòng nhập mật khẩu");
+        }
+        SinhVien sv = svDao.dangNhap(maSv, email, matKhau);
+        if (sv == null) {
+            throw new Exception("Sai mã sinh viên, email hoặc mật khẩu");
+        }
+        sinhVienHienTai = sv;
+        return sv;
+    }
+
+    // Sinh viên tự đổi mật khẩu (phải nhập đúng mật khẩu cũ)
+    public void doiMatKhauSinhVien(String matKhauCu, String matKhauMoi, String xacNhan) throws Exception {
+        String maSv = sinhVienHienTai.getMaSv();
+        String email = sinhVienHienTai.getEmail();
+        if (svDao.dangNhap(maSv, email, matKhauCu) == null) {
+            throw new Exception("Mật khẩu cũ không đúng");
+        }
+        if (matKhauMoi.length() < 6) {
+            throw new Exception("Mật khẩu mới phải có ít nhất 6 ký tự");
+        }
+        if (!matKhauMoi.equals(xacNhan)) {
+            throw new Exception("Mật khẩu xác nhận không khớp");
+        }
+        svDao.doiMatKhau(maSv, matKhauMoi);
     }
 }

@@ -82,6 +82,8 @@ public class SinhVienDAO {
         conn.close();
         return coRoi;
     }
+    
+    
 
     // Thêm sinh viên = cấp tài khoản, mật khẩu được mã hóa SHA2
     public void them(SinhVien sv) throws Exception {
@@ -136,5 +138,21 @@ public class SinhVienDAO {
         ps.setString(1, maSv);
         ps.executeUpdate();
         conn.close();
+    }
+    
+    public SinhVien dangNhap(String maSv, String email, String matKhau) throws Exception {
+        SinhVien sv = null;
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = sqlChung + "WHERE sv.ma_sv = ? AND sv.email = ? AND sv.mat_khau = SHA2(?, 256)";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, maSv);
+        ps.setString(2, email);
+        ps.setString(3, matKhau);
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            sv = docSinhVien(rs); // dùng lại hàm đọc 1 dòng đã có
+        }
+        conn.close();
+        return sv;
     }
 }
