@@ -91,4 +91,70 @@ public class DangKyDAO {
         conn.close();
         return soDong;
     }
+    
+    // ===== Thêm cho màn Quản lý điểm (GV) =====
+
+    // Lấy mọi SV đã đăng ký 1 học phần (tất cả các lớp), kèm điểm và người cập nhật
+    public ArrayList<DangKy> layTheoHocPhan(String maHp) throws Exception {
+        ArrayList<DangKy> ds = new ArrayList<>();
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "SELECT dk.id, dk.ma_sv, sv.ho_ten, dk.ma_lhp, dk.ma_hp, "
+                + "dk.diem_cc, dk.diem_gk, dk.diem_ck, dk.diem_tong_ket, "
+                + "dk.nguoi_cap_nhat, tk.ho_ten AS ten_nguoi_cap_nhat, "
+                + "DATE_FORMAT(dk.ngay_cap_nhat, '%Y-%m-%d %H:%i') AS ngay_cap_nhat "
+                + "FROM dang_ky dk "
+                + "JOIN sinh_vien sv ON sv.ma_sv = dk.ma_sv "
+                + "LEFT JOIN tai_khoan tk ON tk.ma_gv = dk.nguoi_cap_nhat "
+                + "WHERE dk.ma_hp = ? "
+                + "ORDER BY dk.ma_lhp, dk.ma_sv";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, maHp);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            DangKy dk = new DangKy();
+            dk.setId(rs.getInt("id"));
+            dk.setMaSv(rs.getString("ma_sv"));
+            dk.setHoTen(rs.getString("ho_ten"));
+            dk.setMaLhp(rs.getString("ma_lhp"));
+            dk.setMaHp(rs.getString("ma_hp"));
+            dk.setDiemCc(rs.getString("diem_cc"));          // chưa có điểm -> null
+            dk.setDiemGk(rs.getString("diem_gk"));
+            dk.setDiemCk(rs.getString("diem_ck"));
+            dk.setDiemTongKet(rs.getString("diem_tong_ket"));
+            dk.setNguoiCapNhat(rs.getString("nguoi_cap_nhat"));
+            dk.setTenNguoiCapNhat(rs.getString("ten_nguoi_cap_nhat"));
+            dk.setNgayCapNhat(rs.getString("ngay_cap_nhat"));
+            ds.add(dk);
+        }
+        conn.close();
+        return ds;
+    }
+
+    // Lưu điểm 1 dòng đăng ký, ghi người cập nhật và thời điểm lưu (NOW())
+    // Điểm = null nghĩa là để trống (chưa có điểm)
+    public void capNhatDiem(int id, String diemCc, String diemGk, String diemCk, String maGv) throws Exception {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE dang_ky SET diem_cc = ?, diem_gk = ?, diem_ck = ?, "
+                + "nguoi_cap_nhat = ?, ngay_cap_nhat = NOW() WHERE id = ?";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, diemCc);
+        ps.setString(2, diemGk);
+        ps.setString(3, diemCk);
+        ps.setString(4, maGv);
+        ps.setInt(5, id);
+        ps.executeUpdate();
+        conn.close();
+    }
+
+    // Xóa điểm: đặt 3 điểm về NULL, vẫn ghi ai xóa và lúc nào
+    public void xoaDiem(int id, String maGv) throws Exception {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE dang_ky SET diem_cc = NULL, diem_gk = NULL, diem_ck = NULL, "
+                + "nguoi_cap_nhat = ?, ngay_cap_nhat = NOW() WHERE id = ?";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, maGv);
+        ps.setInt(2, id);
+        ps.executeUpdate();
+        conn.close();
+    }
 }

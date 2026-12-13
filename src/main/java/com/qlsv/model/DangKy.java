@@ -23,6 +23,11 @@ public class DangKy {
     private String diemCk;
     private String diemTongKet;
     private String diemHe4;
+    
+    private String hoTen;           // tên sinh viên, lấy từ bảng sinh_vien (JOIN)
+    private String nguoiCapNhat;    // mã GV nhập/sửa điểm gần nhất
+    private String tenNguoiCapNhat; // tên GV đó, lấy từ bảng tai_khoan (JOIN)
+    private String ngayCapNhat;     // dạng 2026-12-05 10:00
 
     public DangKy() {
     }
@@ -129,5 +134,37 @@ public class DangKy {
 
     public void setDiemHe4(String diemHe4) {
         this.diemHe4 = diemHe4;
+    }
+    
+    public String getHoTen() {
+        return hoTen;
+    }
+
+    public void setHoTen(String hoTen) {
+        this.hoTen = hoTen;
+    }
+
+    public String getNguoiCapNhat() {
+        return nguoiCapNhat;
+    }
+
+    public void setNguoiCapNhat(String nguoiCapNhat) {
+        this.nguoiCapNhat = nguoiCapNhat;
+    }
+
+    public String getTenNguoiCapNhat() {
+        return tenNguoiCapNhat;
+    }
+
+    public void setTenNguoiCapNhat(String tenNguoiCapNhat) {
+        this.tenNguoiCapNhat = tenNguoiCapNhat;
+    }
+
+    public String getNgayCapNhat() {
+        return ngayCapNhat;
+    }
+
+    public void setNgayCapNhat(String ngayCapNhat) {
+        this.ngayCapNhat = ngayCapNhat;
     }
 }

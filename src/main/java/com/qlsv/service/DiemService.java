@@ -5,14 +5,18 @@
 package com.qlsv.service;
 
 import com.qlsv.dao.DangKyDAO;
+import com.qlsv.dao.HocPhanDAO;
 import com.qlsv.model.DangKy;
+import com.qlsv.model.HocPhan;
 import java.util.ArrayList;
+
 /**
  *
  * @author nguyentrunghieu
  */
-public class XemDiemService {
+public class DiemService {
     DangKyDAO dao = new DangKyDAO();
+    HocPhanDAO hpDao = new HocPhanDAO();
 
     // Lấy bảng điểm của sinh viên (các lớp đã đăng ký, kèm điểm và điểm hệ 4)
     public ArrayList<DangKy> layBangDiem(String maSv) throws Exception {
@@ -72,4 +76,76 @@ public class XemDiemService {
         return "Không đạt";
     }
     
+    // ===== Phần GIÁO VIÊN nhập điểm =====
+
+    // Lấy học phần cho combobox
+    public ArrayList<HocPhan> layDanhSachHocPhan() throws Exception {
+        return hpDao.layTatCa();
+    }
+
+    // Lấy danh sách SV đã đăng ký 1 học phần (kèm điểm)
+    public ArrayList<DangKy> layDiemTheoHocPhan(String maHp) throws Exception {
+        return dao.layTheoHocPhan(maHp);
+    }
+
+    // Kiểm tra 1 ô điểm: trống -> null (chưa có điểm), phải là số từ 0 đến 10
+    private String kiemTraDiem(String diem, String tenDiem) throws Exception {
+        diem = diem.trim().replace(",", "."); // cho phép gõ 8,5
+        if (diem.equals("")) {
+            return null;
+        }
+        double d;
+        try {
+            d = Double.parseDouble(diem);
+        } catch (Exception e) {
+            throw new Exception("Điểm " + tenDiem + " phải là số");
+        }
+        if (d < 0 || d > 10) {
+            throw new Exception("Điểm " + tenDiem + " phải từ 0 đến 10");
+        }
+        return diem;
+    }
+
+    // Kiểm tra rồi lưu điểm cho sinh viên đang chọn
+    public void luuDiem(DangKy dk, String diemCc, String diemGk, String diemCk) throws Exception {
+        if (dk == null) {
+            throw new Exception("Vui lòng chọn sinh viên trong bảng");
+        }
+        String cc = kiemTraDiem(diemCc, "chuyên cần");
+        String gk = kiemTraDiem(diemGk, "giữa kỳ");
+        String ck = kiemTraDiem(diemCk, "cuối kỳ");
+        if (cc == null && gk == null && ck == null) {
+            throw new Exception("Vui lòng nhập ít nhất 1 điểm (muốn xóa hết thì bấm Xóa điểm)");
+        }
+        String maGv = AuthService.taiKhoanHienTai.getMaGv(); // GV đang đăng nhập
+        dao.capNhatDiem(dk.getId(), cc, gk, ck, maGv);
+    }
+
+    // Xóa điểm của sinh viên đang chọn
+    public void xoaDiem(DangKy dk) throws Exception {
+        if (dk == null) {
+            throw new Exception("Vui lòng chọn sinh viên trong bảng");
+        }
+        String maGv = AuthService.taiKhoanHienTai.getMaGv();
+        dao.xoaDiem(dk.getId(), maGv);
+    }
+
+    // Tính thử tổng kết để hiện lên label khi đang gõ (chưa lưu)
+    // Thiếu 1 điểm hoặc gõ sai thì trả về ""
+    public String tinhTongKet(String diemCc, String diemGk, String diemCk) {
+        try {
+            String cc = kiemTraDiem(diemCc, "chuyên cần");
+            String gk = kiemTraDiem(diemGk, "giữa kỳ");
+            String ck = kiemTraDiem(diemCk, "cuối kỳ");
+            if (cc == null || gk == null || ck == null) {
+                return "";
+            }
+            double tong = Double.parseDouble(cc) * 0.1 + Double.parseDouble(gk) * 0.3
+                    + Double.parseDouble(ck) * 0.6;
+            tong = Math.round(tong * 100) / 100.0; // làm tròn 2 số lẻ giống MySQL
+            return String.valueOf(tong);
+        } catch (Exception e) {
+            return "";
+        }
+    }
 }

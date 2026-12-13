@@ -7,7 +7,7 @@ package com.qlsv.ui.student;
 import com.qlsv.model.DangKy;
 import com.qlsv.model.SinhVien;
 import com.qlsv.service.AuthService;
-import com.qlsv.service.XemDiemService;
+import com.qlsv.service.DiemService;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -17,7 +17,7 @@ import javax.swing.table.DefaultTableModel;
  * @author nguyentrunghieu
  */
 public class XemDiemPanel extends javax.swing.JPanel {
-    XemDiemService service = new XemDiemService();
+    DiemService service = new DiemService();
     DefaultTableModel model;
     /**
      * Creates new form XemDiemPanel

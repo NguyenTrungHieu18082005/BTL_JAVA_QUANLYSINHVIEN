@@ -24,7 +24,7 @@ public class MainJFrame extends javax.swing.JFrame {
      */
     public MainJFrame() {
         initComponents();
-        setSize(1000, 650);        
+        setSize(1270, 850);        
         setLocationRelativeTo(null); 
         // Hiện tên giảng viên đang đăng nhập
 //        lblXinChao.setText("Xin chào " + AuthService.taiKhoanHienTai.getHoTen()
@@ -176,8 +176,8 @@ public class MainJFrame extends javax.swing.JFrame {
 
     private void mnuDiemMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuDiemMouseClicked
         // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
-//         hienThi(new DiemPanel());
+//        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
+         hienThi(new DiemPanel());
     }//GEN-LAST:event_mnuDiemMouseClicked
 
     private void itmThongTinActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmThongTinActionPerformed
