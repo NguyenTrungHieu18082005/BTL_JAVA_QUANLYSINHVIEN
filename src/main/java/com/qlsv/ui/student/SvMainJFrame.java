@@ -151,8 +151,8 @@ public class SvMainJFrame extends javax.swing.JFrame {
 
     private void mnuXemDiemMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuXemDiemMouseClicked
         // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
-        // hienThi(new XemDiemPanel());
+//        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
+        hienThi(new XemDiemPanel());
     }//GEN-LAST:event_mnuXemDiemMouseClicked
 
     private void itmDoiMatKhauActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmDoiMatKhauActionPerformed
