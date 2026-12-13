@@ -11,6 +11,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
+import javax.swing.JFrame;
 
 /**
  *
@@ -23,8 +24,7 @@ public class SvMainJFrame extends javax.swing.JFrame {
      */
     public SvMainJFrame() {
         initComponents();
-        initComponents();
-        setSize(1000, 650);          // rộng 1000, cao 650
+        setSize(1270, 850);
         setLocationRelativeTo(null); // hiện giữa màn hình
         SinhVien sv = AuthService.sinhVienHienTai;
 //        lblXinChao.setText("Xin chào " + sv.getHoTen() + " (" + sv.getMaSv() + ")");
@@ -145,8 +145,8 @@ public class SvMainJFrame extends javax.swing.JFrame {
 
     private void mnuHocPhanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuHocPhanMouseClicked
         // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
-        // hienThi(new DangKyHocPhanPanel());
+//        JOptionPane.showMessageDialog(this, "Chức năng đang làm");
+         hienThi(new DangKyHocPhanPanel());
     }//GEN-LAST:event_mnuHocPhanMouseClicked
 
     private void mnuXemDiemMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuXemDiemMouseClicked

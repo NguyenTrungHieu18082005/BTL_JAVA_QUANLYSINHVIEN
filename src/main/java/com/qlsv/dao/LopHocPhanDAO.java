@@ -116,4 +116,70 @@ public class LopHocPhanDAO {
         ps.executeUpdate();
         conn.close();
     }
+    
+//     // Lấy lớp học phần thuộc 1 khoa (màn đăng ký của sinh viên), kèm số tín chỉ và số SV đã đăng ký
+//    public ArrayList<LopHocPhan> layTheoKhoa(String maKhoa) throws Exception {
+//        ArrayList<LopHocPhan> ds = new ArrayList<>();
+//        Connection conn = DatabaseConnection.getConnection();
+//        String sql = "SELECT lhp.ma_lhp, lhp.ten_lhp, lhp.ma_hp, hp.ten_hp, hp.so_tin_chi, lhp.ten_gv, "
+//                + "lhp.thoi_gian_hoc, lhp.si_so_toi_da, COUNT(dk.id) AS da_dang_ky "
+//                + "FROM lop_hoc_phan lhp "
+//                + "JOIN hoc_phan hp ON lhp.ma_hp = hp.ma_hp "
+//                + "LEFT JOIN dang_ky dk ON dk.ma_lhp = lhp.ma_lhp "
+//                + "WHERE hp.ma_khoa = ? "
+//                + "GROUP BY lhp.ma_lhp, lhp.ten_lhp, lhp.ma_hp, hp.ten_hp, hp.so_tin_chi, lhp.ten_gv, "
+//                + "lhp.thoi_gian_hoc, lhp.si_so_toi_da "
+//                + "ORDER BY lhp.ma_hp, lhp.ma_lhp";
+//        PreparedStatement ps = conn.prepareStatement(sql);
+//        ps.setString(1, maKhoa);
+//        ResultSet rs = ps.executeQuery();
+//        while (rs.next()) {
+//            LopHocPhan l = new LopHocPhan();
+//            l.setMaLhp(rs.getString("ma_lhp"));
+//            l.setTenLhp(rs.getString("ten_lhp"));
+//            l.setMaHp(rs.getString("ma_hp"));
+//            l.setTenHp(rs.getString("ten_hp"));
+//            l.setSoTinChi(rs.getInt("so_tin_chi"));
+//            l.setTenGv(rs.getString("ten_gv"));
+//            l.setThoiGianHoc(rs.getString("thoi_gian_hoc"));
+//            l.setSiSoToiDa(rs.getInt("si_so_toi_da"));
+//            l.setDaDangKy(rs.getInt("da_dang_ky"));
+//            ds.add(l);
+//        }
+//        conn.close();
+//        return ds;
+//    }
+    
+        // Lấy các lớp của 1 học phần (khi SV chọn học phần), kèm số SV đã đăng ký
+    public ArrayList<LopHocPhan> layTheoHocPhan(String maHp) throws Exception {
+        ArrayList<LopHocPhan> ds = new ArrayList<>();
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "SELECT lhp.ma_lhp, lhp.ten_lhp, lhp.ma_hp, hp.ten_hp, hp.so_tin_chi, lhp.ten_gv, "
+                + "lhp.thoi_gian_hoc, lhp.si_so_toi_da, COUNT(dk.id) AS da_dang_ky "
+                + "FROM lop_hoc_phan lhp "
+                + "JOIN hoc_phan hp ON lhp.ma_hp = hp.ma_hp "
+                + "LEFT JOIN dang_ky dk ON dk.ma_lhp = lhp.ma_lhp "
+                + "WHERE lhp.ma_hp = ? "
+                + "GROUP BY lhp.ma_lhp, lhp.ten_lhp, lhp.ma_hp, hp.ten_hp, hp.so_tin_chi, lhp.ten_gv, "
+                + "lhp.thoi_gian_hoc, lhp.si_so_toi_da "
+                + "ORDER BY lhp.ma_lhp";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, maHp);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            LopHocPhan l = new LopHocPhan();
+            l.setMaLhp(rs.getString("ma_lhp"));
+            l.setTenLhp(rs.getString("ten_lhp"));
+            l.setMaHp(rs.getString("ma_hp"));
+            l.setTenHp(rs.getString("ten_hp"));
+            l.setSoTinChi(rs.getInt("so_tin_chi"));
+            l.setTenGv(rs.getString("ten_gv"));
+            l.setThoiGianHoc(rs.getString("thoi_gian_hoc"));
+            l.setSiSoToiDa(rs.getInt("si_so_toi_da"));
+            l.setDaDangKy(rs.getInt("da_dang_ky"));
+            ds.add(l);
+        }
+        conn.close();
+        return ds;
+    }
 }

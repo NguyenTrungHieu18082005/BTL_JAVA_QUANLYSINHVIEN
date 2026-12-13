@@ -19,6 +19,7 @@ public class MainPathJFrame extends javax.swing.JFrame {
      */
     public MainPathJFrame() {
         initComponents();
+        setLocationRelativeTo(null); 
     }
 
     /**

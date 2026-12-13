@@ -17,6 +17,7 @@ public class LopHocPhan {
     private String thoiGianHoc; // ghi tay: Thứ 2, Thứ 4
     private int siSoToiDa;
     private int daDangKy;    // đếm từ bảng dang_ky
+    private int soTinChi;    // lấy từ bảng hoc_phan (JOIN), dùng ở màn đăng ký của SV
 
     public LopHocPhan() {
     }
@@ -92,5 +93,13 @@ public class LopHocPhan {
 
     public void setDaDangKy(int daDangKy) {
         this.daDangKy = daDangKy;
+    }
+    
+    public int getSoTinChi() {
+        return soTinChi;
+    }
+
+    public void setSoTinChi(int soTinChi) {
+        this.soTinChi = soTinChi;
     }
 }

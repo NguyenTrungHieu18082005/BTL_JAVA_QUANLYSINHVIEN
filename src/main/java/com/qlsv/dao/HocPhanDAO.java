@@ -87,4 +87,24 @@ public class HocPhanDAO {
         ps.executeUpdate();
         conn.close();
     }
+    
+        // Lấy học phần thuộc 1 khoa (màn đăng ký của sinh viên)
+    public ArrayList<HocPhan> layTheoKhoa(String maKhoa) throws Exception {
+        ArrayList<HocPhan> ds = new ArrayList<>();
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "SELECT ma_hp, ten_hp, so_tin_chi, ma_khoa FROM hoc_phan WHERE ma_khoa = ? ORDER BY ma_hp";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, maKhoa);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            HocPhan hp = new HocPhan();
+            hp.setMaHp(rs.getString("ma_hp"));
+            hp.setTenHp(rs.getString("ten_hp"));
+            hp.setSoTinChi(rs.getInt("so_tin_chi"));
+            hp.setMaKhoa(rs.getString("ma_khoa"));
+            ds.add(hp);
+        }
+        conn.close();
+        return ds;
+    }
 }
