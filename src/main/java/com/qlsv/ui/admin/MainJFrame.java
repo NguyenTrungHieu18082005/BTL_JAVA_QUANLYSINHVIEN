@@ -27,8 +27,8 @@ public class MainJFrame extends javax.swing.JFrame {
         setSize(1270, 850);        
         setLocationRelativeTo(null); 
         // Hiện tên giảng viên đang đăng nhập
-//        lblXinChao.setText("Xin chào " + AuthService.taiKhoanHienTai.getHoTen()
-//                + " (" + AuthService.taiKhoanHienTai.getMaGv() + ")");
+        lblXinChao.setText("Xin chào " + AuthService.taiKhoanHienTai.getHoTen()
+                + " (" + AuthService.taiKhoanHienTai.getMaGv() + ")");
     }
     
     // Thay nội dung vùng giữa bằng 1 JPanel
@@ -59,12 +59,12 @@ public class MainJFrame extends javax.swing.JFrame {
         mnuTaiKhoan = new javax.swing.JMenu();
         itmThongTin = new javax.swing.JMenuItem();
         itmDangXuat = new javax.swing.JMenuItem();
-        mnuSinhVien = new javax.swing.JMenu();
-        mnuKhoa = new javax.swing.JMenu();
         mnuLop = new javax.swing.JMenu();
-        mnuDiem = new javax.swing.JMenu();
+        mnuKhoa = new javax.swing.JMenu();
         mnuHocPhan = new javax.swing.JMenu();
         mnuLopHocPhan = new javax.swing.JMenu();
+        mnuSinhVien = new javax.swing.JMenu();
+        mnuDiem = new javax.swing.JMenu();
 
         jMenu3.setText("jMenu3");
 
@@ -106,22 +106,6 @@ public class MainJFrame extends javax.swing.JFrame {
 
         mnuBar.add(mnuTaiKhoan);
 
-        mnuSinhVien.setText("Sinh viên");
-        mnuSinhVien.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                mnuSinhVienMouseClicked(evt);
-            }
-        });
-        mnuBar.add(mnuSinhVien);
-
-        mnuKhoa.setText("Khoa");
-        mnuKhoa.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                mnuKhoaMouseClicked(evt);
-            }
-        });
-        mnuBar.add(mnuKhoa);
-
         mnuLop.setText("Lớp");
         mnuLop.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -130,13 +114,13 @@ public class MainJFrame extends javax.swing.JFrame {
         });
         mnuBar.add(mnuLop);
 
-        mnuDiem.setText("Điểm");
-        mnuDiem.addMouseListener(new java.awt.event.MouseAdapter() {
+        mnuKhoa.setText("Khoa");
+        mnuKhoa.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                mnuDiemMouseClicked(evt);
+                mnuKhoaMouseClicked(evt);
             }
         });
-        mnuBar.add(mnuDiem);
+        mnuBar.add(mnuKhoa);
 
         mnuHocPhan.setText("Học Phần");
         mnuHocPhan.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -153,6 +137,22 @@ public class MainJFrame extends javax.swing.JFrame {
             }
         });
         mnuBar.add(mnuLopHocPhan);
+
+        mnuSinhVien.setText("Sinh viên");
+        mnuSinhVien.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                mnuSinhVienMouseClicked(evt);
+            }
+        });
+        mnuBar.add(mnuSinhVien);
+
+        mnuDiem.setText("Điểm");
+        mnuDiem.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                mnuDiemMouseClicked(evt);
+            }
+        });
+        mnuBar.add(mnuDiem);
 
         setJMenuBar(mnuBar);
 

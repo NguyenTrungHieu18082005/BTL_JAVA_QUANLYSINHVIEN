@@ -21,7 +21,7 @@ public class DangKyDAO {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "SELECT dk.id, dk.ma_sv, dk.ma_lhp, dk.ma_hp, hp.ten_hp, hp.so_tin_chi, dk.thoi_gian_dk, "
                 + "TIMESTAMPDIFF(SECOND, NOW(), dk.thoi_gian_dk + INTERVAL 2 MINUTE) AS con_lai, "
-                + "dk.diem_cc, dk.diem_gk, dk.diem_ck, dk.diem_tong_ket, v.diem_he4 "
+                + " dk.diem_gk, dk.diem_ck, dk.diem_tong_ket, v.diem_he4 "
                 + "FROM dang_ky dk "
                 + "JOIN hoc_phan hp ON dk.ma_hp = hp.ma_hp "
                 + "LEFT JOIN v_diem_he4 v ON v.id = dk.id "
@@ -40,7 +40,6 @@ public class DangKyDAO {
             dk.setSoTinChi(rs.getInt("so_tin_chi"));
             dk.setThoiGianDk(rs.getString("thoi_gian_dk"));
             dk.setConLai(rs.getInt("con_lai"));
-            dk.setDiemCc(rs.getString("diem_cc"));          // chưa có điểm -> null
             dk.setDiemGk(rs.getString("diem_gk"));
             dk.setDiemCk(rs.getString("diem_ck"));
             dk.setDiemTongKet(rs.getString("diem_tong_ket"));
@@ -95,11 +94,14 @@ public class DangKyDAO {
     // ===== Thêm cho màn Quản lý điểm (GV) =====
 
     // Lấy mọi SV đã đăng ký 1 học phần (tất cả các lớp), kèm điểm và người cập nhật
+        // ===== Thêm cho màn Quản lý điểm (GV) =====
+
+    // Lấy mọi SV đã đăng ký 1 học phần (tất cả các lớp), kèm điểm và người cập nhật
     public ArrayList<DangKy> layTheoHocPhan(String maHp) throws Exception {
         ArrayList<DangKy> ds = new ArrayList<>();
         Connection conn = DatabaseConnection.getConnection();
         String sql = "SELECT dk.id, dk.ma_sv, sv.ho_ten, dk.ma_lhp, dk.ma_hp, "
-                + "dk.diem_cc, dk.diem_gk, dk.diem_ck, dk.diem_tong_ket, "
+                + "dk.diem_gk, dk.diem_ck, dk.diem_tong_ket, "
                 + "dk.nguoi_cap_nhat, tk.ho_ten AS ten_nguoi_cap_nhat, "
                 + "DATE_FORMAT(dk.ngay_cap_nhat, '%Y-%m-%d %H:%i') AS ngay_cap_nhat "
                 + "FROM dang_ky dk "
@@ -117,8 +119,7 @@ public class DangKyDAO {
             dk.setHoTen(rs.getString("ho_ten"));
             dk.setMaLhp(rs.getString("ma_lhp"));
             dk.setMaHp(rs.getString("ma_hp"));
-            dk.setDiemCc(rs.getString("diem_cc"));          // chưa có điểm -> null
-            dk.setDiemGk(rs.getString("diem_gk"));
+            dk.setDiemGk(rs.getString("diem_gk"));          // chưa có điểm -> null
             dk.setDiemCk(rs.getString("diem_ck"));
             dk.setDiemTongKet(rs.getString("diem_tong_ket"));
             dk.setNguoiCapNhat(rs.getString("nguoi_cap_nhat"));
@@ -132,24 +133,23 @@ public class DangKyDAO {
 
     // Lưu điểm 1 dòng đăng ký, ghi người cập nhật và thời điểm lưu (NOW())
     // Điểm = null nghĩa là để trống (chưa có điểm)
-    public void capNhatDiem(int id, String diemCc, String diemGk, String diemCk, String maGv) throws Exception {
+    public void capNhatDiem(int id, String diemGk, String diemCk, String maGv) throws Exception {
         Connection conn = DatabaseConnection.getConnection();
-        String sql = "UPDATE dang_ky SET diem_cc = ?, diem_gk = ?, diem_ck = ?, "
+        String sql = "UPDATE dang_ky SET diem_gk = ?, diem_ck = ?, "
                 + "nguoi_cap_nhat = ?, ngay_cap_nhat = NOW() WHERE id = ?";
         PreparedStatement ps = conn.prepareStatement(sql);
-        ps.setString(1, diemCc);
-        ps.setString(2, diemGk);
-        ps.setString(3, diemCk);
-        ps.setString(4, maGv);
-        ps.setInt(5, id);
+        ps.setString(1, diemGk);
+        ps.setString(2, diemCk);
+        ps.setString(3, maGv);
+        ps.setInt(4, id);
         ps.executeUpdate();
         conn.close();
     }
 
-    // Xóa điểm: đặt 3 điểm về NULL, vẫn ghi ai xóa và lúc nào
+    // Xóa điểm: đặt 2 điểm về NULL, vẫn ghi ai xóa và lúc nào
     public void xoaDiem(int id, String maGv) throws Exception {
         Connection conn = DatabaseConnection.getConnection();
-        String sql = "UPDATE dang_ky SET diem_cc = NULL, diem_gk = NULL, diem_ck = NULL, "
+        String sql = "UPDATE dang_ky SET diem_gk = NULL, diem_ck = NULL, "
                 + "nguoi_cap_nhat = ?, ngay_cap_nhat = NOW() WHERE id = ?";
         PreparedStatement ps = conn.prepareStatement(sql);
         ps.setString(1, maGv);

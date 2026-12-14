@@ -31,7 +31,7 @@ public class DiemPanel extends javax.swing.JPanel {
         setSize(1250, 850);
         // Tạo 9 cột cho bảng (làm TRƯỚC khi chỉnh cột)
         model = new DefaultTableModel(new Object[][]{},
-                new String[]{"Mã SV", "Họ tên", "Lớp HP", "CC", "GK", "CK", "Tổng kết", "Người cập nhật", "Ngày cập nhật"});
+                new String[]{"Mã SV", "Họ tên", "Lớp HP", "GK", "CK", "Tổng kết", "Người cập nhật", "Ngày cập nhật"});
         tblDiem.setModel(model);
         tblDiem.setDefaultEditor(Object.class, null); // không cho sửa trực tiếp trên bảng
 
@@ -39,9 +39,12 @@ public class DiemPanel extends javax.swing.JPanel {
         tblDiem.getTableHeader().setPreferredSize(new java.awt.Dimension(0, 32));
         tblDiem.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 15));
         tblDiem.setRowHeight(26);
+        
         tblDiem.getColumnModel().getColumn(1).setPreferredWidth(180); // Họ tên
         tblDiem.getColumnModel().getColumn(2).setPreferredWidth(110); // Lớp HP
-        tblDiem.getColumnModel().getColumn(8).setPreferredWidth(140); // Ngày cập nhật
+        tblDiem.getColumnModel().getColumn(6).setPreferredWidth(250); // Người cập nhật
+        tblDiem.getColumnModel().getColumn(7).setPreferredWidth(140); // Ngày cập nhật
+
 
         // 3 ô này chỉ để xem
         txtMaSv.setEditable(false);
@@ -78,9 +81,11 @@ public class DiemPanel extends javax.swing.JPanel {
     }
     
     private String nguoiCN(){
-        String nguoiCn =  AuthService.taiKhoanHienTai.getMaGv() + '-' + AuthService.taiKhoanHienTai.getHoTen();
-        return nguoiCn;
+        if (AuthService.taiKhoanHienTai == null) {
+        return "";
         }
+        return AuthService.taiKhoanHienTai.getMaGv() + " - " + AuthService.taiKhoanHienTai.getHoTen();
+    }
 
     // Đổi null thành "" để hiện lên bảng / ô nhập
     private String khongNull(String s) {
@@ -99,14 +104,6 @@ public class DiemPanel extends javax.swing.JPanel {
             if (maHp.equals("")) {
                 return; // chưa có học phần nào
             }
-            
-//            String nguoiCn = nguoiCN();
-//            if(nguoiCn == null){
-//                JOptionPane.showMessageDialog(this, "Đăng Nhập Tài Khoản admin mới được cập nhật điểm" );
-//                return ;
-//            }
-            
-            
             dsDiem = service.layDiemTheoHocPhan(maHp);
             for (DangKy dk : dsDiem) {
                 String nguoiCn = "";
@@ -114,7 +111,7 @@ public class DiemPanel extends javax.swing.JPanel {
                     nguoiCn = dk.getNguoiCapNhat() + " - " + khongNull(dk.getTenNguoiCapNhat());
                 }
                 model.addRow(new Object[]{dk.getMaSv(), dk.getHoTen(), dk.getMaLhp(),
-                    dk.getDiemCc(), dk.getDiemGk(), dk.getDiemCk(), dk.getDiemTongKet(),
+                    dk.getDiemGk(), dk.getDiemCk(), dk.getDiemTongKet(),
                     nguoiCn, dk.getNgayCapNhat()});
             }
         } catch (Exception e) {
@@ -122,13 +119,13 @@ public class DiemPanel extends javax.swing.JPanel {
         }
     }
 
+
     // Xóa trắng phần "Sinh viên đang chọn"
     private void lamMoi() {
         dkDangChon = null;
         txtMaSv.setText("");
         txtHoTen.setText("");
         txtNguoiCapNhat.setText("");
-        txtDiemCc.setText("");
         txtDiemGk.setText("");
         txtDiemCk.setText("");
         lblTongKet.setText("Tổng kết: --");
@@ -137,7 +134,7 @@ public class DiemPanel extends javax.swing.JPanel {
 
     // Tính lại tổng kết mỗi khi gõ điểm (chỉ để xem, chưa lưu)
     private void capNhatTongKet() {
-        String tong = service.tinhTongKet(txtDiemCc.getText(), txtDiemGk.getText(), txtDiemCk.getText());
+        String tong = service.tinhTongKet( txtDiemGk.getText(), txtDiemCk.getText());
         if (tong.equals("")) {
             lblTongKet.setText("Tổng kết: --");
         } else {
@@ -165,13 +162,11 @@ public class DiemPanel extends javax.swing.JPanel {
         txtHoTen = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         txtNguoiCapNhat = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         lblTongKet = new javax.swing.JLabel();
         txtDiemCk = new javax.swing.JTextField();
         txtDiemGk = new javax.swing.JTextField();
-        txtDiemCc = new javax.swing.JTextField();
         btnLuuDiem = new javax.swing.JButton();
         btnXoaDiem = new javax.swing.JButton();
         btnLamMoi = new javax.swing.JButton();
@@ -230,9 +225,6 @@ public class DiemPanel extends javax.swing.JPanel {
 
         txtNguoiCapNhat.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
 
-        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
-        jLabel5.setText("Chuyên Cần:");
-
         jLabel6.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         jLabel6.setText("Giữa Kỳ:");
 
@@ -266,18 +258,6 @@ public class DiemPanel extends javax.swing.JPanel {
             }
         });
 
-        txtDiemCc.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
-        txtDiemCc.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtDiemCcActionPerformed(evt);
-            }
-        });
-        txtDiemCc.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtDiemCcKeyReleased(evt);
-            }
-        });
-
         btnLuuDiem.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         btnLuuDiem.setText("Lưu Điểm");
         btnLuuDiem.addActionListener(new java.awt.event.ActionListener() {
@@ -307,32 +287,28 @@ public class DiemPanel extends javax.swing.JPanel {
         pnlSinhVienLayout.setHorizontalGroup(
             pnlSinhVienLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlSinhVienLayout.createSequentialGroup()
-                .addGap(25, 25, 25)
                 .addGroup(pnlSinhVienLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlSinhVienLayout.createSequentialGroup()
-                        .addComponent(jLabel5)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txtDiemCc, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(140, 140, 140)
+                        .addComponent(btnLuuDiem))
                     .addGroup(pnlSinhVienLayout.createSequentialGroup()
-                        .addGap(115, 115, 115)
-                        .addComponent(btnLuuDiem)))
-                .addGroup(pnlSinhVienLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlSinhVienLayout.createSequentialGroup()
-                        .addGap(49, 49, 49)
+                        .addContainerGap()
                         .addComponent(jLabel6)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtDiemGk, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(59, 59, 59)
-                        .addComponent(jLabel7))
+                        .addGap(18, 18, 18)
+                        .addComponent(txtDiemGk, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGroup(pnlSinhVienLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlSinhVienLayout.createSequentialGroup()
-                        .addGap(69, 69, 69)
+                        .addGap(111, 111, 111)
                         .addComponent(btnXoaDiem)
                         .addGap(135, 135, 135)
-                        .addComponent(btnLamMoi)))
-                .addGap(75, 75, 75)
-                .addComponent(txtDiemCk, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblTongKet)
+                        .addComponent(btnLamMoi))
+                    .addGroup(pnlSinhVienLayout.createSequentialGroup()
+                        .addGap(106, 106, 106)
+                        .addComponent(jLabel7)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(txtDiemCk, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(107, 107, 107)
+                        .addComponent(lblTongKet)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(pnlSinhVienLayout.createSequentialGroup()
                 .addContainerGap()
@@ -362,8 +338,6 @@ public class DiemPanel extends javax.swing.JPanel {
                     .addComponent(txtNguoiCapNhat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(19, 19, 19)
                 .addGroup(pnlSinhVienLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(txtDiemCc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel6)
                     .addComponent(txtDiemGk, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel7)
@@ -415,10 +389,6 @@ public class DiemPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_lblTongKetKeyReleased
 
-    private void txtDiemCcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDiemCcActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtDiemCcActionPerformed
-
     private void txtMaSvActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMaSvActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtMaSvActionPerformed
@@ -443,18 +413,12 @@ public class DiemPanel extends javax.swing.JPanel {
             dkDangChon = dsDiem.get(dong);
             txtMaSv.setText(dkDangChon.getMaSv());
             txtHoTen.setText(dkDangChon.getHoTen());
-            txtNguoiCapNhat.setText(model.getValueAt(dong, 7).toString()); // cột 7 = Người cập nhật
-            txtDiemCc.setText(khongNull(dkDangChon.getDiemCc()));
+            txtNguoiCapNhat.setText(model.getValueAt(dong, 6).toString());
             txtDiemGk.setText(khongNull(dkDangChon.getDiemGk()));
             txtDiemCk.setText(khongNull(dkDangChon.getDiemCk()));
             capNhatTongKet();
         }
     }//GEN-LAST:event_tblDiemMouseClicked
-
-    private void txtDiemCcKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDiemCcKeyReleased
-        // TODO add your handling code here:
-        capNhatTongKet();
-    }//GEN-LAST:event_txtDiemCcKeyReleased
 
     private void txtDiemGkKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDiemGkKeyReleased
         // TODO add your handling code here:
@@ -469,12 +433,14 @@ public class DiemPanel extends javax.swing.JPanel {
     private void btnLuuDiemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLuuDiemActionPerformed
         // TODO add your handling code here:
 
-        if(dkDangChon == null){
+        if (dkDangChon == null) {
             JOptionPane.showMessageDialog(this, "Vui lòng chọn sinh viên trong bảng");
+            return;
         }
-        String maCu = dkDangChon.getNguoiCapNhat();   
-        String maMoi = AuthService.taiKhoanHienTai.getMaGv();
-        
+        String maCu = dkDangChon.getNguoiCapNhat();              // người cập nhật cuối (từ CSDL)
+        String maMoi = AuthService.taiKhoanHienTai.getMaGv();    // admin đang đăng nhập
+
+        // Tạo câu hỏi xác nhận
         String cauHoi;
         if (maCu == null) {
             cauHoi = "Lưu điểm với tài khoản " + nguoiCN() + "?";
@@ -488,7 +454,7 @@ public class DiemPanel extends javax.swing.JPanel {
         int chon = JOptionPane.showConfirmDialog(this, cauHoi);
         if (chon == JOptionPane.YES_OPTION) {
             try {
-                service.luuDiem(dkDangChon, txtDiemCc.getText(), txtDiemGk.getText(), txtDiemCk.getText());
+                service.luuDiem(dkDangChon, txtDiemGk.getText(), txtDiemCk.getText());
                 JOptionPane.showMessageDialog(this, "Lưu điểm thành công cho " + dkDangChon.getMaSv());
                 loadBang();
                 lamMoi();
@@ -533,14 +499,12 @@ public class DiemPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblTongKet;
     private javax.swing.JPanel pnlSinhVien;
     private javax.swing.JTable tblDiem;
-    private javax.swing.JTextField txtDiemCc;
     private javax.swing.JTextField txtDiemCk;
     private javax.swing.JTextField txtDiemGk;
     private javax.swing.JTextField txtHoTen;

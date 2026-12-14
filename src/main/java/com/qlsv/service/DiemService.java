@@ -107,18 +107,17 @@ public class DiemService {
     }
 
     // Kiểm tra rồi lưu điểm cho sinh viên đang chọn
-    public void luuDiem(DangKy dk, String diemCc, String diemGk, String diemCk) throws Exception {
+    public void luuDiem(DangKy dk, String diemGk, String diemCk) throws Exception {
         if (dk == null) {
             throw new Exception("Vui lòng chọn sinh viên trong bảng");
         }
-        String cc = kiemTraDiem(diemCc, "chuyên cần");
         String gk = kiemTraDiem(diemGk, "giữa kỳ");
         String ck = kiemTraDiem(diemCk, "cuối kỳ");
-        if (cc == null && gk == null && ck == null) {
+        if (gk == null && ck == null) {
             throw new Exception("Vui lòng nhập ít nhất 1 điểm (muốn xóa hết thì bấm Xóa điểm)");
         }
         String maGv = AuthService.taiKhoanHienTai.getMaGv(); // GV đang đăng nhập
-        dao.capNhatDiem(dk.getId(), cc, gk, ck, maGv);
+        dao.capNhatDiem(dk.getId(), gk, ck, maGv);
     }
 
     // Xóa điểm của sinh viên đang chọn
@@ -131,17 +130,26 @@ public class DiemService {
     }
 
     // Tính thử tổng kết để hiện lên label khi đang gõ (chưa lưu)
+    // Quy chế Thăng Long (không có chuyên cần):
+    //   GK >= 7 và CK >= GK -> tổng kết = CK
+    //   còn lại             -> tổng kết = GK*40% + CK*60%
     // Thiếu 1 điểm hoặc gõ sai thì trả về ""
-    public String tinhTongKet(String diemCc, String diemGk, String diemCk) {
+    public String tinhTongKet(String diemGk, String diemCk) {
         try {
-            String cc = kiemTraDiem(diemCc, "chuyên cần");
             String gk = kiemTraDiem(diemGk, "giữa kỳ");
             String ck = kiemTraDiem(diemCk, "cuối kỳ");
-            if (cc == null || gk == null || ck == null) {
+            if (gk == null || ck == null) {
                 return "";
             }
-            double tong = Double.parseDouble(cc) * 0.1 + Double.parseDouble(gk) * 0.3
-                    + Double.parseDouble(ck) * 0.6;
+            double diemGK = Double.parseDouble(gk);
+            double diemCK = Double.parseDouble(ck);
+
+            double tong;
+            if (diemGK >= 7 && diemCK >= diemGK) {
+                tong = diemCK;                       // thi cuối kỳ tốt hơn -> lấy luôn CK
+            } else {
+                tong = diemGK * 0.4 + diemCK * 0.6;
+            }
             tong = Math.round(tong * 100) / 100.0; // làm tròn 2 số lẻ giống MySQL
             return String.valueOf(tong);
         } catch (Exception e) {

@@ -18,7 +18,6 @@ public class DangKy {
     private String thoiGianDk;  // dạng 2026-12-12 16:30:05
     private int conLai;         // số giây còn được hủy (<= 0 là hết hạn hủy)
     // Điểm để kiểu String: chưa có điểm thì là null, bảng hiện ô trống
-    private String diemCc;
     private String diemGk;
     private String diemCk;
     private String diemTongKet;
@@ -94,14 +93,6 @@ public class DangKy {
 
     public void setConLai(int conLai) {
         this.conLai = conLai;
-    }
-
-    public String getDiemCc() {
-        return diemCc;
-    }
-
-    public void setDiemCc(String diemCc) {
-        this.diemCc = diemCc;
     }
 
     public String getDiemGk() {

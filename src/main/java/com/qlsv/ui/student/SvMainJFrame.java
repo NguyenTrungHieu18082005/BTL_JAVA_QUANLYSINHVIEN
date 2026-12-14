@@ -27,7 +27,7 @@ public class SvMainJFrame extends javax.swing.JFrame {
         setSize(1270, 850);
         setLocationRelativeTo(null); // hiện giữa màn hình
         SinhVien sv = AuthService.sinhVienHienTai;
-//        lblXinChao.setText("Xin chào " + sv.getHoTen() + " (" + sv.getMaSv() + ")");
+        lblXinChao.setText("Xin chào " + sv.getHoTen() + " (" + sv.getMaSv() + ")");
 //        lblTrangThai.setText("  Đăng nhập: " + sv.getMaSv() + " - " + sv.getHoTen()
 //                + "   |   Lớp " + sv.getMaLop() + " - Khoa " + sv.getTenKhoa());
     }
@@ -50,6 +50,7 @@ public class SvMainJFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblXinChao = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         itmThongTin = new javax.swing.JMenuItem();
@@ -59,6 +60,8 @@ public class SvMainJFrame extends javax.swing.JFrame {
         mnuXemDiem = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        lblXinChao.setText("Xin Chào");
 
         jMenu1.setText("Tài Khoản");
 
@@ -110,11 +113,17 @@ public class SvMainJFrame extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1000, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(482, Short.MAX_VALUE)
+                .addComponent(lblXinChao)
+                .addGap(466, 466, 466))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 625, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(280, 280, 280)
+                .addComponent(lblXinChao)
+                .addContainerGap(328, Short.MAX_VALUE))
         );
 
         pack();
@@ -221,6 +230,7 @@ public class SvMainJFrame extends javax.swing.JFrame {
     private javax.swing.JMenuItem itmThongTin;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JLabel lblXinChao;
     private javax.swing.JMenu mnuHocPhan;
     private javax.swing.JMenu mnuXemDiem;
     // End of variables declaration//GEN-END:variables

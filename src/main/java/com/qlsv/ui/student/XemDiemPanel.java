@@ -27,9 +27,9 @@ public class XemDiemPanel extends javax.swing.JPanel {
         setSize(1250, 850);
         SinhVien sv = AuthService.sinhVienHienTai;
 
-        // Tạo 9 cột cho bảng (làm TRƯỚC khi chỉnh cột)
+        // Tạo 8 cột cho bảng (làm TRƯỚC khi chỉnh cột)
         model = new DefaultTableModel(new Object[][]{},
-                new String[]{"Mã HP", "Tên học phần", "TC", "CC", "GK", "CK", "Tổng kết", "Hệ 4", "Kết quả"});
+                new String[]{"Mã HP", "Tên học phần", "TC", "GK", "CK", "Tổng kết", "Hệ 4", "Kết quả"});
         tblDiem.setModel(model);
         tblDiem.setDefaultEditor(Object.class, null); // chỉ xem, không cho sửa
 
@@ -50,7 +50,7 @@ public class XemDiemPanel extends javax.swing.JPanel {
             model.setRowCount(0);
             for (DangKy dk : ds) {
                 model.addRow(new Object[]{dk.getMaHp(), dk.getTenHp(), dk.getSoTinChi(),
-                    dk.getDiemCc(), dk.getDiemGk(), dk.getDiemCk(), dk.getDiemTongKet(),
+                    dk.getDiemGk(), dk.getDiemCk(), dk.getDiemTongKet(),
                     dk.getDiemHe4(), service.ketQua(dk)});
             }
 
