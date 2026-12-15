@@ -4,12 +4,14 @@
  */
 package com.qlsv.ui.admin;
 
+import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 import com.qlsv.model.HocPhan;
 import com.qlsv.model.Khoa;
 import com.qlsv.service.HocPhanService;
-import java.util.ArrayList;
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -21,6 +23,8 @@ public class HocPhanPanel extends javax.swing.JPanel {
     DefaultTableModel model;
     ArrayList<Khoa> dsKhoa = new ArrayList<>();      // song song với combobox
     ArrayList<HocPhan> dsHocPhan = new ArrayList<>(); // song song với các dòng trong bảng
+    boolean dangTaiKhoa = false; // true khi đang nạp combobox khoa
+
     /**
      * Creates new form HocPhanPanel
      */
@@ -53,18 +57,33 @@ public class HocPhanPanel extends javax.swing.JPanel {
     
     // Đổ TÊN khoa vào combobox, mã khoa giữ trong dsKhoa
     private void loadKhoa() {
+        dangTaiKhoa = true; // bắt đầu nạp
         try {
             cboKhoa.removeAllItems();
+            cboLocKhoa.removeAllItems();
+            cboLocKhoa.addItem("Tất cả khoa");
             dsKhoa = service.layDanhSachKhoa();
             for (Khoa k : dsKhoa) {
                 cboKhoa.addItem(k.getTenKhoa());
+                cboLocKhoa.addItem(k.getTenKhoa());
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Lỗi tải khoa: " + e.getMessage());
+        } finally {
+            dangTaiKhoa = false; 
         }
     }
 
-    // Lấy MÃ khoa của mục đang chọn
+    // Lấy mã khoa đang lọc, trả về rỗng nếu chọn "Tất cả khoa"
+    private String layMaKhoaLoc() {
+        int viTri = cboLocKhoa.getSelectedIndex();
+        if (viTri <= 0) {
+            return "";
+        }
+        return dsKhoa.get(viTri - 1).getMaKhoa();
+    }
+
+    // Lấy MÃ khoa của mục đang chọn trong bảng
     private String layMaKhoa() {
         int viTri = cboKhoa.getSelectedIndex();
         if (viTri < 0) {
@@ -86,7 +105,7 @@ public class HocPhanPanel extends javax.swing.JPanel {
     private void loadBang() {
         try {
             model.setRowCount(0);
-            dsHocPhan = service.layTatCa();
+            dsHocPhan = service.timKiem(txtTimKiem.getText().trim(), layMaKhoaLoc());
             for (HocPhan hp : dsHocPhan) {
                 model.addRow(new Object[]{hp.getMaHp(), hp.getTenHp(), hp.getSoTinChi(), hp.getTenKhoa()});
             }
@@ -132,6 +151,11 @@ public class HocPhanPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblHocPhan = new javax.swing.JTable();
         jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        txtTimKiem = new javax.swing.JTextField();
+        btnTim = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        cboLocKhoa = new javax.swing.JComboBox<>();
 
         pnlThongTin.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Thông Tin Học Phần", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Helvetica Neue", 1, 32))); // NOI18N
 
@@ -262,6 +286,30 @@ public class HocPhanPanel extends javax.swing.JPanel {
         jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
         jLabel5.setText("Danh Sách Học Phần");
 
+        jLabel6.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        jLabel6.setText("Tìm Kiếm");
+
+        txtTimKiem.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+
+        btnTim.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        btnTim.setText("Search");
+        btnTim.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTimActionPerformed(evt);
+            }
+        });
+
+        jLabel7.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        jLabel7.setText("Lọc Khoa");
+
+        cboLocKhoa.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        cboLocKhoa.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cboLocKhoa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboLocKhoaActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -269,17 +317,29 @@ public class HocPhanPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(28, 28, 28)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1)
+                    .addComponent(pnlThongTin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnThem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(48, 48, 48)
-                        .addComponent(btnSua, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(60, 60, 60)
-                        .addComponent(btnXoa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnThem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(47, 47, 47)
+                                .addComponent(btnSua, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(61, 61, 61)
+                                .addComponent(btnXoa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(58, 58, 58)
                         .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel5)
-                    .addComponent(jScrollPane1)
-                    .addComponent(pnlThongTin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel6)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(txtTimKiem, javax.swing.GroupLayout.PREFERRED_SIZE, 264, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnTim)
+                        .addGap(200, 200, 200)
+                        .addComponent(jLabel7)
+                        .addGap(18, 18, 18)
+                        .addComponent(cboLocKhoa, javax.swing.GroupLayout.PREFERRED_SIZE, 394, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(30, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -287,17 +347,24 @@ public class HocPhanPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(31, 31, 31)
                 .addComponent(pnlThongTin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(43, 43, 43)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnThem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSua, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnXoa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(32, 32, 32)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
                 .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(txtTimKiem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnTim)
+                    .addComponent(jLabel7)
+                    .addComponent(cboLocKhoa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 405, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(34, Short.MAX_VALUE))
+                .addGap(16, 16, 16))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -364,6 +431,7 @@ public class HocPhanPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
         loadKhoa();
         lamMoi();
+        txtTimKiem.setText(""); // dòng thêm mới
         loadBang();
     }//GEN-LAST:event_jButton4ActionPerformed
 
@@ -371,23 +439,46 @@ public class HocPhanPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtTenHpActionPerformed
 
+    private void btnTimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTimActionPerformed
+        // TODO add your handling code here:
+        lamMoi();
+        loadBang();
+        if (dsHocPhan.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Không tìm thấy học phần nào");
+        }
+    }//GEN-LAST:event_btnTimActionPerformed
+
+    private void cboLocKhoaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboLocKhoaActionPerformed
+        // TODO add your handling code here:
+        if (dangTaiKhoa) {
+            return; // code đang nạp dữ liệu, không phải người dùng chọn
+        }
+        lamMoi();
+        loadBang();
+    }//GEN-LAST:event_cboLocKhoaActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSua;
     private javax.swing.JButton btnThem;
+    private javax.swing.JButton btnTim;
     private javax.swing.JButton btnXoa;
     private javax.swing.JComboBox<String> cboKhoa;
+    private javax.swing.JComboBox<String> cboLocKhoa;
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPanel pnlThongTin;
     private javax.swing.JTable tblHocPhan;
     private javax.swing.JTextField txtMaHp;
     private javax.swing.JTextField txtSoTinChi;
     private javax.swing.JTextField txtTenHp;
+    private javax.swing.JTextField txtTimKiem;
     // End of variables declaration//GEN-END:variables
 }

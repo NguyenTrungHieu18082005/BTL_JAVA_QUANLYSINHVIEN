@@ -4,12 +4,13 @@
  */
 package com.qlsv.dao;
 
-import com.qlsv.db.DatabaseConnection;
-import com.qlsv.model.HocPhan;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+
+import com.qlsv.db.DatabaseConnection;
+import com.qlsv.model.HocPhan;
 /**
  *
  * @author nguyentrunghieu
@@ -23,6 +24,34 @@ public class HocPhanDAO {
                 + "FROM hoc_phan hp JOIN khoa k ON hp.ma_khoa = k.ma_khoa "
                 + "ORDER BY hp.ma_hp";
         PreparedStatement ps = conn.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            HocPhan hp = new HocPhan();
+            hp.setMaHp(rs.getString("ma_hp"));
+            hp.setTenHp(rs.getString("ten_hp"));
+            hp.setSoTinChi(rs.getInt("so_tin_chi"));
+            hp.setMaKhoa(rs.getString("ma_khoa"));
+            hp.setTenKhoa(rs.getString("ten_khoa"));
+            ds.add(hp);
+        }
+        conn.close();
+        return ds;
+    }
+
+    // Tìm theo mã hoặc tên học phần, kết hợp lọc theo khoa
+    public ArrayList<HocPhan> timKiem(String tuKhoa, String maKhoa) throws Exception {
+        ArrayList<HocPhan> ds = new ArrayList<>();
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "SELECT hp.ma_hp, hp.ten_hp, hp.so_tin_chi, hp.ma_khoa, k.ten_khoa "
+                + "FROM hoc_phan hp JOIN khoa k ON hp.ma_khoa = k.ma_khoa "
+                + "WHERE (hp.ma_hp LIKE ? OR hp.ten_hp LIKE ?) "
+                + "AND (? = '' OR hp.ma_khoa = ?) "
+                + "ORDER BY hp.ma_hp";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, "%" + tuKhoa + "%");
+        ps.setString(2, "%" + tuKhoa + "%");
+        ps.setString(3, maKhoa);
+        ps.setString(4, maKhoa);
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
             HocPhan hp = new HocPhan();

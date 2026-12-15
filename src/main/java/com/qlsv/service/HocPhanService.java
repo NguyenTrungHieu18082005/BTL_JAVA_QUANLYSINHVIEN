@@ -4,11 +4,12 @@
  */
 package com.qlsv.service;
 
+import java.util.ArrayList;
+
 import com.qlsv.dao.HocPhanDAO;
 import com.qlsv.dao.KhoaDAO;
 import com.qlsv.model.HocPhan;
 import com.qlsv.model.Khoa;
-import java.util.ArrayList;
 
 /**
  *
@@ -43,6 +44,11 @@ public class HocPhanService {
             throw new Exception("Số tín chỉ phải từ 1 đến 10");
         }
         return so;
+    }
+
+    // Tìm học phần theo từ khóa và khoa
+    public ArrayList<HocPhan> timKiem(String tuKhoa, String maKhoa) throws Exception {
+        return dao.timKiem(tuKhoa, maKhoa);
     }
 
     // Kiểm tra dữ liệu rồi thêm học phần

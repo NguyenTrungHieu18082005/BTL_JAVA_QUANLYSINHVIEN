@@ -52,6 +52,7 @@ public class SVLoginJFrame extends javax.swing.JFrame {
         lblMatKhau.setText("Password");
 
         btnDangNhap.setText("Đăng Nhập");
+        btnDangNhap.setRolloverEnabled(false);
         btnDangNhap.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDangNhapActionPerformed(evt);
@@ -130,6 +131,7 @@ public class SVLoginJFrame extends javax.swing.JFrame {
 
     private void btnDangNhapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDangNhapActionPerformed
          // TODO add your handling code here:
+        
         String maSv = txtMaSv.getText().trim();
         String email = txtEmail.getText().trim();
         String matKhau = new String(txtMatKhau.getPassword());
