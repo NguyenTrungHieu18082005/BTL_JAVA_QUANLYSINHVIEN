@@ -334,6 +334,11 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
         label.setText("Tìm Kiếm");
 
         txtTimKiem.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        txtTimKiem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtTimKiemActionPerformed(evt);
+            }
+        });
 
         btnTim.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         btnTim.setText("Search");
@@ -500,6 +505,11 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, "Không tìm thấy lớp học phần nào");
         }
     }//GEN-LAST:event_btnTimActionPerformed
+
+    private void txtTimKiemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTimKiemActionPerformed
+        // TODO add your handling code here:
+        btnTimActionPerformed(evt);
+    }//GEN-LAST:event_txtTimKiemActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -450,6 +450,11 @@ public class SinhVienPanel extends javax.swing.JPanel {
         jLabel10.setText("Tìm Kiếm");
 
         txtSearch.setFont(new java.awt.Font("Helvetica Neue", 0, 20)); // NOI18N
+        txtSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtSearchActionPerformed(evt);
+            }
+        });
 
         btnSearch.setFont(new java.awt.Font("Helvetica Neue", 0, 20)); // NOI18N
         btnSearch.setText("Search");
@@ -667,6 +672,11 @@ public class SinhVienPanel extends javax.swing.JPanel {
         lamMoi();
         taiBang();
     }//GEN-LAST:event_cboLocKhoaActionPerformed
+
+    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
+        // TODO add your handling code here:
+        btnSearchActionPerformed(evt);
+    }//GEN-LAST:event_txtSearchActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

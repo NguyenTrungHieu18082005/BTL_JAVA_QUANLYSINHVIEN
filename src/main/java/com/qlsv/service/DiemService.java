@@ -83,9 +83,9 @@ public class DiemService {
         return hpDao.layTatCa();
     }
 
-    // Lấy danh sách SV đã đăng ký 1 học phần (kèm điểm)
-    public ArrayList<DangKy> layDiemTheoHocPhan(String maHp) throws Exception {
-        return dao.layTheoHocPhan(maHp);
+    // Lấy danh sách SV đã đăng ký 1 học phần (kèm điểm), tìm theo mã SV, họ tên, lớp HP
+    public ArrayList<DangKy> layDiemTheoHocPhan(String maHp, String tuKhoa) throws Exception {
+        return dao.layTheoHocPhan(maHp, tuKhoa);
     }
 
     // Kiểm tra 1 ô điểm: trống -> null (chưa có điểm), phải là số từ 0 đến 10

@@ -290,6 +290,11 @@ public class HocPhanPanel extends javax.swing.JPanel {
         jLabel6.setText("Tìm Kiếm");
 
         txtTimKiem.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        txtTimKiem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtTimKiemActionPerformed(evt);
+            }
+        });
 
         btnTim.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         btnTim.setText("Search");
@@ -456,6 +461,11 @@ public class HocPhanPanel extends javax.swing.JPanel {
         lamMoi();
         loadBang();
     }//GEN-LAST:event_cboLocKhoaActionPerformed
+
+    private void txtTimKiemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTimKiemActionPerformed
+        // TODO add your handling code here:
+        btnTimActionPerformed(evt);
+    }//GEN-LAST:event_txtTimKiemActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

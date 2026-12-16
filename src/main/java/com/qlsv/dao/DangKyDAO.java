@@ -97,7 +97,8 @@ public class DangKyDAO {
         // ===== Thêm cho màn Quản lý điểm (GV) =====
 
     // Lấy mọi SV đã đăng ký 1 học phần (tất cả các lớp), kèm điểm và người cập nhật
-    public ArrayList<DangKy> layTheoHocPhan(String maHp) throws Exception {
+    // Tìm theo mã SV, họ tên hoặc mã lớp học phần (từ khóa rỗng = lấy tất cả)
+    public ArrayList<DangKy> layTheoHocPhan(String maHp, String tuKhoa) throws Exception {
         ArrayList<DangKy> ds = new ArrayList<>();
         Connection conn = DatabaseConnection.getConnection();
         String sql = "SELECT dk.id, dk.ma_sv, sv.ho_ten, dk.ma_lhp, dk.ma_hp, "
@@ -108,9 +109,13 @@ public class DangKyDAO {
                 + "JOIN sinh_vien sv ON sv.ma_sv = dk.ma_sv "
                 + "LEFT JOIN tai_khoan tk ON tk.ma_gv = dk.nguoi_cap_nhat "
                 + "WHERE dk.ma_hp = ? "
+                + "AND (dk.ma_sv LIKE ? OR sv.ho_ten LIKE ? OR dk.ma_lhp LIKE ?) "
                 + "ORDER BY dk.ma_lhp, dk.ma_sv";
         PreparedStatement ps = conn.prepareStatement(sql);
         ps.setString(1, maHp);
+        ps.setString(2, "%" + tuKhoa + "%"); // mã SV
+        ps.setString(3, "%" + tuKhoa + "%"); // họ tên
+        ps.setString(4, "%" + tuKhoa + "%"); // mã lớp học phần
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
             DangKy dk = new DangKy();

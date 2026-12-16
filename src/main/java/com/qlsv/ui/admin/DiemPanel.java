@@ -95,7 +95,7 @@ public class DiemPanel extends javax.swing.JPanel {
         return s;
     }
 
-    // Đổ danh sách SV của học phần đang chọn lên bảng
+    // Đổ danh sách SV của học phần đang chọn lên bảng, kèm từ khóa tìm kiếm
     private void loadBang() {
         try {
             model.setRowCount(0);
@@ -104,7 +104,7 @@ public class DiemPanel extends javax.swing.JPanel {
             if (maHp.equals("")) {
                 return; // chưa có học phần nào
             }
-            dsDiem = service.layDiemTheoHocPhan(maHp);
+            dsDiem = service.layDiemTheoHocPhan(maHp, txtTimKiem.getText().trim());
             for (DangKy dk : dsDiem) {
                 String nguoiCn = "";
                 if (dk.getNguoiCapNhat() != null) {
@@ -170,6 +170,9 @@ public class DiemPanel extends javax.swing.JPanel {
         btnLuuDiem = new javax.swing.JButton();
         btnXoaDiem = new javax.swing.JButton();
         btnLamMoi = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        txtTimKiem = new javax.swing.JTextField();
+        btnTim = new javax.swing.JButton();
 
         jLabel1.setFont(new java.awt.Font("Helvetica Neue", 0, 20)); // NOI18N
         jLabel1.setText("Học phần");
@@ -351,6 +354,24 @@ public class DiemPanel extends javax.swing.JPanel {
                 .addContainerGap(105, Short.MAX_VALUE))
         );
 
+        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 0, 20)); // NOI18N
+        jLabel5.setText("Tìm kiếm");
+
+        txtTimKiem.setFont(new java.awt.Font("Helvetica Neue", 0, 20)); // NOI18N
+        txtTimKiem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtTimKiemActionPerformed(evt);
+            }
+        });
+
+        btnTim.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
+        btnTim.setText("Search");
+        btnTim.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTimActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -358,13 +379,19 @@ public class DiemPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(41, 41, 41)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlSinhVien, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel1)
                         .addGap(18, 18, 18)
-                        .addComponent(cboHocPhan, javax.swing.GroupLayout.PREFERRED_SIZE, 421, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(pnlSinhVien, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(cboHocPhan, javax.swing.GroupLayout.PREFERRED_SIZE, 421, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(155, 155, 155)
+                        .addComponent(jLabel5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtTimKiem, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnTim))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1202, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(57, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -372,7 +399,10 @@ public class DiemPanel extends javax.swing.JPanel {
                 .addGap(15, 15, 15)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(cboHocPhan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cboHocPhan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5)
+                    .addComponent(txtTimKiem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnTim))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 417, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(42, 42, 42)
@@ -486,19 +516,34 @@ public class DiemPanel extends javax.swing.JPanel {
     private void btnLamMoiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLamMoiActionPerformed
         // TODO add your handling code here:
         lamMoi();
+        txtTimKiem.setText(""); // xóa từ khóa để hiện lại tất cả
         loadBang();
     }//GEN-LAST:event_btnLamMoiActionPerformed
+
+    private void btnTimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTimActionPerformed
+        lamMoi();
+        loadBang();
+        if (dsDiem.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Không tìm thấy sinh viên nào trong học phần này");
+        }
+    }//GEN-LAST:event_btnTimActionPerformed
+
+    private void txtTimKiemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTimKiemActionPerformed
+        btnTimActionPerformed(evt); // nhấn Enter = bấm Search
+    }//GEN-LAST:event_txtTimKiemActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLamMoi;
     private javax.swing.JButton btnLuuDiem;
+    private javax.swing.JButton btnTim;
     private javax.swing.JButton btnXoaDiem;
     private javax.swing.JComboBox<String> cboHocPhan;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
@@ -510,5 +555,6 @@ public class DiemPanel extends javax.swing.JPanel {
     private javax.swing.JTextField txtHoTen;
     private javax.swing.JTextField txtMaSv;
     private javax.swing.JTextField txtNguoiCapNhat;
+    private javax.swing.JTextField txtTimKiem;
     // End of variables declaration//GEN-END:variables
 }
