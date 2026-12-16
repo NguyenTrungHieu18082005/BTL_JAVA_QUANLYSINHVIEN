@@ -50,16 +50,23 @@ public class SinhVienDAO {
         return ds;
     }
 
-    // Tìm kiếm gần đúng theo mã SV hoặc email
-    public ArrayList<SinhVien> timKiem(String tuKhoa) throws Exception {
+    // Tìm theo mã SV, họ tên hoặc email, kết hợp lọc theo khoa và lớp
+    public ArrayList<SinhVien> timKiem(String tuKhoa, String maKhoa, String maLop) throws Exception {
         ArrayList<SinhVien> ds = new ArrayList<>();
         Connection conn = DatabaseConnection.getConnection();
         String sql = sqlChung
-                + "WHERE sv.ma_sv LIKE ? OR sv.email LIKE ? "
+                + "WHERE (sv.ma_sv LIKE ? OR sv.ho_ten LIKE ? OR sv.email LIKE ?) "
+                + "AND (? = '' OR sv.ma_khoa = ?) "
+                + "AND (? = '' OR sv.ma_lop = ?) "
                 + "ORDER BY sv.ma_sv";
         PreparedStatement ps = conn.prepareStatement(sql);
-        ps.setString(1, "%" + tuKhoa + "%");
-        ps.setString(2, "%" + tuKhoa + "%");
+        ps.setString(1, "%" + tuKhoa + "%"); // mã SV
+        ps.setString(2, "%" + tuKhoa + "%"); // họ tên
+        ps.setString(3, "%" + tuKhoa + "%"); // email
+        ps.setString(4, maKhoa);             // rỗng = không lọc khoa
+        ps.setString(5, maKhoa);
+        ps.setString(6, maLop);              // rỗng = không lọc lớp
+        ps.setString(7, maLop);
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
             ds.add(docSinhVien(rs));

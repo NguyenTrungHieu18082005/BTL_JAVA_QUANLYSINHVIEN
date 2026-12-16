@@ -145,8 +145,8 @@ public class SinhVienService {
         }
     }
 
-    // Tìm theo mã SV hoặc email (để trống thì hiện tất cả)
-    public ArrayList<SinhVien> timKiem(String tuKhoa) throws Exception {
-        return dao.timKiem(tuKhoa);
+    // Tìm theo mã SV, họ tên, email, kết hợp lọc khoa và lớp
+    public ArrayList<SinhVien> timKiem(String tuKhoa, String maKhoa, String maLop) throws Exception {
+        return dao.timKiem(tuKhoa, maKhoa, maLop);
     }
 }
