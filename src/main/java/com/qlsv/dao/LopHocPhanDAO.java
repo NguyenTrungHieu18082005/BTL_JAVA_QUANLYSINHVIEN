@@ -4,12 +4,13 @@
  */
 package com.qlsv.dao;
 
-import com.qlsv.db.DatabaseConnection;
-import com.qlsv.model.LopHocPhan;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+
+import com.qlsv.db.DatabaseConnection;
+import com.qlsv.model.LopHocPhan;
 
 /**
  *
@@ -28,6 +29,42 @@ public class LopHocPhanDAO {
                 + "GROUP BY lhp.ma_lhp, lhp.ten_lhp, lhp.ma_hp, hp.ten_hp, lhp.ten_gv, lhp.thoi_gian_hoc, lhp.si_so_toi_da "
                 + "ORDER BY lhp.ma_lhp";
         PreparedStatement ps = conn.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            LopHocPhan l = new LopHocPhan();
+            l.setMaLhp(rs.getString("ma_lhp"));
+            l.setTenLhp(rs.getString("ten_lhp"));
+            l.setMaHp(rs.getString("ma_hp"));
+            l.setTenHp(rs.getString("ten_hp"));
+            l.setTenGv(rs.getString("ten_gv"));
+            l.setThoiGianHoc(rs.getString("thoi_gian_hoc"));
+            l.setSiSoToiDa(rs.getInt("si_so_toi_da"));
+            l.setDaDangKy(rs.getInt("da_dang_ky"));
+            ds.add(l);
+        }
+        conn.close();
+        return ds;
+    }
+
+    // Tìm theo mã lớp, tên lớp hoặc giảng viên, kết hợp lọc theo học phần
+    public ArrayList<LopHocPhan> timKiem(String tuKhoa, String maHp) throws Exception {
+        ArrayList<LopHocPhan> ds = new ArrayList<>();
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "SELECT lhp.ma_lhp, lhp.ten_lhp, lhp.ma_hp, hp.ten_hp, lhp.ten_gv, lhp.thoi_gian_hoc, lhp.si_so_toi_da, "
+                + "COUNT(dk.id) AS da_dang_ky "
+                + "FROM lop_hoc_phan lhp "
+                + "JOIN hoc_phan hp ON lhp.ma_hp = hp.ma_hp "
+                + "LEFT JOIN dang_ky dk ON dk.ma_lhp = lhp.ma_lhp "
+                + "WHERE (lhp.ma_lhp LIKE ? OR lhp.ten_lhp LIKE ? OR lhp.ten_gv LIKE ?) "
+                + "AND (? = '' OR lhp.ma_hp = ?) "
+                + "GROUP BY lhp.ma_lhp, lhp.ten_lhp, lhp.ma_hp, hp.ten_hp, lhp.ten_gv, lhp.thoi_gian_hoc, lhp.si_so_toi_da "
+                + "ORDER BY lhp.ma_lhp";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, "%" + tuKhoa + "%"); // mã lớp HP
+        ps.setString(2, "%" + tuKhoa + "%"); // tên lớp HP
+        ps.setString(3, "%" + tuKhoa + "%"); // giảng viên
+        ps.setString(4, maHp);               // kiểm tra có lọc không
+        ps.setString(5, maHp);               // mã học phần cần lọc
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
             LopHocPhan l = new LopHocPhan();

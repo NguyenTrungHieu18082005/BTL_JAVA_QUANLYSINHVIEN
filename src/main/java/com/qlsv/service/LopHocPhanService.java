@@ -4,11 +4,12 @@
  */
 package com.qlsv.service;
 
+import java.util.ArrayList;
+
 import com.qlsv.dao.HocPhanDAO;
 import com.qlsv.dao.LopHocPhanDAO;
 import com.qlsv.model.HocPhan;
 import com.qlsv.model.LopHocPhan;
-import java.util.ArrayList;
 /**
  *
  * @author nguyentrunghieu
@@ -20,6 +21,11 @@ public class LopHocPhanService {
     // Lấy danh sách lớp học phần
     public ArrayList<LopHocPhan> layTatCa() throws Exception {
         return dao.layTatCa();
+    }
+
+    // Tìm lớp học phần theo từ khóa và học phần
+    public ArrayList<LopHocPhan> timKiem(String tuKhoa, String maHp) throws Exception {
+        return dao.timKiem(tuKhoa, maHp);
     }
 
     // Lấy danh sách học phần để đổ vào combobox

@@ -4,12 +4,14 @@
  */
 package com.qlsv.ui.admin;
 
+import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 import com.qlsv.model.HocPhan;
 import com.qlsv.model.LopHocPhan;
 import com.qlsv.service.LopHocPhanService;
-import java.util.ArrayList;
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
     
 /**
  *
@@ -22,6 +24,8 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
     DefaultTableModel model;
     ArrayList<HocPhan> dsHocPhan = new ArrayList<>(); // song song với combobox
     ArrayList<LopHocPhan> dsLhp = new ArrayList<>();  // song song với các dòng trong bảng
+    boolean dangTaiHocPhan = false; // true khi đang nạp combobox học phần
+
     /**
      * Creates new form HocPhanPanel
      */
@@ -54,17 +58,32 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
         
     }
     
-    // Đổ TÊN học phần vào combobox, mã giữ trong dsHocPhan
+    // Đổ TÊN học phần vào 2 combobox (nhập và lọc), mã giữ trong dsHocPhan
     private void loadHocPhan() {
+        dangTaiHocPhan = true; // bắt đầu nạp
         try {
             cboHocPhan.removeAllItems();
+            cboLocHocPhan.removeAllItems();
+            cboLocHocPhan.addItem("Tất cả học phần");
             dsHocPhan = service.layDanhSachHocPhan();
             for (HocPhan hp : dsHocPhan) {
                 cboHocPhan.addItem(hp.getTenHp());
+                cboLocHocPhan.addItem(hp.getTenHp());
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Lỗi tải học phần: " + e.getMessage());
+        } finally {
+            dangTaiHocPhan = false; // nạp xong
         }
+    }
+
+    // Lấy mã học phần đang lọc, trả về rỗng nếu chọn "Tất cả học phần"
+    private String layMaHpLoc() {
+        int viTri = cboLocHocPhan.getSelectedIndex();
+        if (viTri <= 0) {
+            return "";
+        }
+        return dsHocPhan.get(viTri - 1).getMaHp();
     }
 
     // Lấy MÃ học phần của mục đang chọn
@@ -89,7 +108,7 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
     private void loadBang() {
         try {
             model.setRowCount(0);
-            dsLhp = service.layTatCa();
+            dsLhp = service.timKiem(txtTimKiem.getText().trim(), layMaHpLoc());
             for (LopHocPhan l : dsLhp) {
                 String tenGv = l.getTenGv();
                 if (tenGv == null) {
@@ -150,6 +169,11 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblLopHocPhan = new javax.swing.JTable();
         jLabel5 = new javax.swing.JLabel();
+        label = new javax.swing.JLabel();
+        txtTimKiem = new javax.swing.JTextField();
+        btnTim = new javax.swing.JButton();
+        labelloc = new javax.swing.JLabel();
+        cboLocHocPhan = new javax.swing.JComboBox<>();
 
         pnlThongTin.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Thông Tin Lớp Học Phần", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Helvetica Neue", 1, 32))); // NOI18N
 
@@ -231,17 +255,16 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
                         .addGroup(pnlThongTinLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel1)
                             .addComponent(txtMaLhp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
                 .addGroup(pnlThongTinLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlThongTinLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlThongTinLayout.createSequentialGroup()
                         .addGroup(pnlThongTinLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtTenGv, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel7)
                             .addComponent(txtThoiGianHoc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel6))
                         .addGap(18, 18, 18))
-                    .addGroup(pnlThongTinLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlThongTinLayout.createSequentialGroup()
                         .addGroup(pnlThongTinLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel3)
                             .addComponent(txtTenLhp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -304,8 +327,32 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(tblLopHocPhan);
 
-        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 32)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Helvetica Neue", 1, 28)); // NOI18N
         jLabel5.setText("Danh Sách Lớp Học Phần");
+
+        label.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        label.setText("Tìm Kiếm");
+
+        txtTimKiem.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+
+        btnTim.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        btnTim.setText("Search");
+        btnTim.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTimActionPerformed(evt);
+            }
+        });
+
+        labelloc.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        labelloc.setText("Lọc");
+
+        cboLocHocPhan.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        cboLocHocPhan.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cboLocHocPhan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboLocHocPhanActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -314,6 +361,16 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(28, 28, 28)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(label)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtTimKiem, javax.swing.GroupLayout.PREFERRED_SIZE, 343, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnTim)
+                        .addGap(191, 191, 191)
+                        .addComponent(labelloc)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(cboLocHocPhan, javax.swing.GroupLayout.PREFERRED_SIZE, 368, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jLabel5)
                     .addComponent(pnlThongTin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jScrollPane1)
@@ -338,9 +395,16 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
                     .addComponent(btnSua, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnXoa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 76, Short.MAX_VALUE)
+                .addGap(47, 47, 47)
                 .addComponent(jLabel5)
-                .addGap(28, 28, 28)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(label, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTimKiem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnTim)
+                    .addComponent(labelloc)
+                    .addComponent(cboLocHocPhan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(31, 31, 31))
         );
@@ -411,6 +475,7 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
         loadHocPhan();
         lamMoi();
+        txtTimKiem.setText(""); // dòng thêm mới
         loadBang();
     }//GEN-LAST:event_jButton4ActionPerformed
 
@@ -418,12 +483,32 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtTenGvActionPerformed
 
+    private void cboLocHocPhanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboLocHocPhanActionPerformed
+        // TODO add your handling code here:
+        if (dangTaiHocPhan) {
+          return; // code đang nạp dữ liệu, không phải người dùng chọn
+        }
+        lamMoi();
+        loadBang();
+    }//GEN-LAST:event_cboLocHocPhanActionPerformed
+
+    private void btnTimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTimActionPerformed
+        // TODO add your handling code here:
+        lamMoi();
+        loadBang();
+        if (dsLhp.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Không tìm thấy lớp học phần nào");
+        }
+    }//GEN-LAST:event_btnTimActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSua;
     private javax.swing.JButton btnThem;
+    private javax.swing.JButton btnTim;
     private javax.swing.JButton btnXoa;
     private javax.swing.JComboBox<String> cboHocPhan;
+    private javax.swing.JComboBox<String> cboLocHocPhan;
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -433,6 +518,8 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel label;
+    private javax.swing.JLabel labelloc;
     private javax.swing.JPanel pnlThongTin;
     private javax.swing.JTable tblLopHocPhan;
     private javax.swing.JTextField txtMaLhp;
@@ -440,5 +527,6 @@ public class LopHocPhanPanel extends javax.swing.JPanel {
     private javax.swing.JTextField txtTenGv;
     private javax.swing.JTextField txtTenLhp;
     private javax.swing.JTextField txtThoiGianHoc;
+    private javax.swing.JTextField txtTimKiem;
     // End of variables declaration//GEN-END:variables
 }
