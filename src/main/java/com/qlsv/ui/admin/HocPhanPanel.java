@@ -50,29 +50,33 @@ public class HocPhanPanel extends javax.swing.JPanel {
         tblHocPhan.getColumnModel().getColumn(2).setPreferredWidth(70);
         tblHocPhan.getColumnModel().getColumn(3).setPreferredWidth(200);
 
-        loadKhoa();
+       loadKhoa();
         loadBang();
         
     }
     
-    // Đổ TÊN khoa vào combobox, mã khoa giữ trong dsKhoa
-    private void loadKhoa() {
-        dangTaiKhoa = true; // bắt đầu nạp
-        try {
-            cboKhoa.removeAllItems();
-            cboLocKhoa.removeAllItems();
-            cboLocKhoa.addItem("Tất cả khoa");
-            dsKhoa = service.layDanhSachKhoa();
-            for (Khoa k : dsKhoa) {
-                cboKhoa.addItem(k.getTenKhoa());
-                cboLocKhoa.addItem(k.getTenKhoa());
-            }
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Lỗi tải khoa: " + e.getMessage());
-        } finally {
-            dangTaiKhoa = false; 
-        }
-    }
+    // Đổ TÊN khoa vào combobox, còn mã khoa giữ trong dsKhoa
+   private void loadKhoa() {
+       dangTaiKhoa = true;
+       try {
+           cboKhoa.removeAllItems();
+           cboLocKhoa.removeAllItems();
+           cboLocKhoa.addItem("Tất cả khoa");
+           dsKhoa = service.layDanhSachKhoa();
+           if (dsKhoa == null) {
+               dsKhoa = new ArrayList<>();
+           }
+           for (Khoa k : dsKhoa) {
+               cboKhoa.addItem(k.getTenKhoa());
+               cboLocKhoa.addItem(k.getTenKhoa());
+           }
+       } catch (Exception e) {
+           e.printStackTrace(); // xem lỗi thật ở Output
+           JOptionPane.showMessageDialog(this, "Lỗi tải khoa: " + e.getMessage());
+       } finally {
+           dangTaiKhoa = false;
+       }
+   }
 
     // Lấy mã khoa đang lọc, trả về rỗng nếu chọn "Tất cả khoa"
     private String layMaKhoaLoc() {
@@ -434,7 +438,7 @@ public class HocPhanPanel extends javax.swing.JPanel {
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         // TODO add your handling code here:
-        loadKhoa();
+       loadKhoa();
         lamMoi();
         txtTimKiem.setText(""); // dòng thêm mới
         loadBang();
