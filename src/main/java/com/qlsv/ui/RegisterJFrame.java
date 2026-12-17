@@ -46,7 +46,7 @@ public class RegisterJFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lblTieuDe.setText("ĐĂNG KÝ TÀI KHOẢN");
+        lblTieuDe.setText("ĐĂNG KÝ TÀI KHOẢN ADMIN");
 
         lblHoTen.setText("Họ tên");
 

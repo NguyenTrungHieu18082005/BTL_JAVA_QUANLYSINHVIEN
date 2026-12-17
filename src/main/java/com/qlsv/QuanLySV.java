@@ -21,9 +21,9 @@ public class QuanLySV {
         System.out.println("Chạy chương trình thành công");
 //             new RegisterJFrame().setVisible(true);
 //            new MainJFrame().setVisible(true);
-            new SVLoginJFrame().setVisible(true);
+            // new SVLoginJFrame().setVisible(true);
 //            new SvMainJFrame().setVisible(true);
-//            new MainPathJFrame().setVisible(true);
+           new MainPathJFrame().setVisible(true);
 
     }
 }

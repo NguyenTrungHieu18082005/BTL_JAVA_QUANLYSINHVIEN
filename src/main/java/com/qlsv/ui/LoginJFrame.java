@@ -45,7 +45,7 @@ public class LoginJFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("Đăng Nhập");
+        jLabel1.setText("ĐĂNG NHẬP ADMIN");
 
         lblEmail.setText("Email");
 
